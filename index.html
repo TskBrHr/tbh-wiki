@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タスクバーヒーロー 攻略Wiki</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f5f0;
+  --white:#ffffff;
+  --border:#d8d5cc;
+  --border2:#e8e5dc;
+  --text:#1a1a1a;
+  --muted:#666;
+  --muted2:#999;
+  --accent:#2d6a4f;
+  --accent-light:#e8f5ee;
+  --accent2:#b5451b;
+  --accent2-light:#fdf0eb;
+  --link:#1a5276;
+  --link-hover:#2980b9;
+  --header-bg:#2c3e50;
+  --nav-bg:#34495e;
+  --tag-blue:#dbeafe;
+  --tag-blue-text:#1e40af;
+  --tag-green:#dcfce7;
+  --tag-green-text:#166534;
+  --tag-orange:#ffedd5;
+  --tag-orange-text:#9a3412;
+  --tag-purple:#f3e8ff;
+  --tag-purple-text:#6b21a8;
+  --tag-red:#fee2e2;
+  --tag-red-text:#991b1b;
+}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link-hover);text-decoration:underline}
+
+/* HEADER */
+.site-header{background:var(--header-bg);color:#fff;padding:0}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.site-title{font-size:18px;font-weight:900;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+.site-title:hover{color:#a8d5b5;text-decoration:none}
+.site-title-icon{background:#2d6a4f;padding:4px 8px;border-radius:4px;font-size:13px}
+.site-meta{font-size:11px;color:rgba(255,255,255,0.55);margin-top:2px}
+.header-search{display:flex;gap:0}
+.header-search input{padding:6px 10px;border:none;border-radius:4px 0 0 4px;font-size:13px;font-family:inherit;width:200px;background:#fff}
+.header-search input:focus{outline:none}
+.header-search button{background:#2d6a4f;color:#fff;border:none;padding:6px 12px;border-radius:0 4px 4px 0;cursor:pointer;font-size:13px;font-family:inherit}
+.header-search button:hover{background:#1e4d38}
+
+/* NAV */
+.site-nav{background:var(--nav-bg)}
+.nav-inner{display:flex;align-items:center;overflow-x:auto;padding:0 16px}
+.nav-inner a{color:rgba(255,255,255,0.85);font-size:13px;font-weight:500;padding:10px 12px;display:block;white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.15s}
+.nav-inner a:hover,.nav-inner a.active{color:#fff;border-bottom-color:#2d6a4f;text-decoration:none;background:rgba(255,255,255,0.05)}
+
+/* BREADCRUMB */
+.breadcrumb{background:var(--white);border-bottom:1px solid var(--border);padding:7px 16px;font-size:12px;color:var(--muted)}
+.breadcrumb a{color:var(--link)}
+.breadcrumb span{margin:0 5px;color:var(--muted2)}
+
+/* MAIN LAYOUT */
+.layout{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 260px;gap:16px}
+
+/* LEFT COLUMN */
+.main-col{}
+
+/* NOTICE BOX */
+.notice{background:#fffbeb;border:1px solid #fbbf24;border-left:4px solid #f59e0b;border-radius:4px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+.notice strong{color:#92400e}
+
+/* PAGE HEADER */
+.page-header{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.page-header h1{font-size:20px;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.page-header p{font-size:13px;color:var(--muted);line-height:1.7}
+.page-header .updated{font-size:11px;color:var(--muted2);margin-top:8px}
+
+/* LINK NAV GRID (like wikiwiki top) */
+.link-nav-section{background:var(--white);border:1px solid var(--border);border-radius:6px;margin-bottom:16px;overflow:hidden}
+.link-nav-section-header{background:#f0f0ea;border-bottom:1px solid var(--border);padding:8px 14px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.05em;display:flex;align-items:center;gap:6px}
+.link-nav-section-header .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.link-nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.link-nav-item{padding:10px 14px;border-bottom:1px solid var(--border2);border-right:1px solid var(--border2);font-size:13px;font-weight:500;transition:background 0.1s;display:block;color:var(--link)}
+.link-nav-item:hover{background:#f0f7ff;text-decoration:none}
+.link-nav-item.new::after{content:'NEW';background:#e53e3e;color:#fff;font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;margin-left:5px;vertical-align:middle}
+.link-nav-item.upd::after{content:'更新';background:#dd6b20;color:#fff;font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;margin-left:5px;vertical-align:middle}
+.link-nav-item:nth-child(3n){border-right:none}
+
+/* CONTENT BLOCK */
+.content-block{background:var(--white);border:1px solid var(--border);border-radius:6px;margin-bottom:16px;overflow:hidden}
+.content-block-header{border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:8px}
+.content-block-header h2{font-size:15px;font-weight:700}
+.content-block-header .icon{font-size:16px}
+.content-block-body{padding:16px}
+
+/* TABLE */
+.wiki-table{width:100%;border-collapse:collapse;font-size:13px}
+.wiki-table th{background:#f0f0ea;padding:8px 10px;border:1px solid var(--border);font-weight:700;text-align:left}
+.wiki-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top}
+.wiki-table tr:nth-child(even) td{background:#fafaf7}
+.wiki-table tr:hover td{background:#f5f5f0}
+
+/* CLASS CARDS */
+.class-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.class-card{border:1px solid var(--border);border-radius:6px;padding:12px;transition:border-color 0.15s}
+.class-card:hover{border-color:#2d6a4f;background:#f9fdf9}
+.class-card-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.class-icon{width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.class-card-header h3{font-size:14px;font-weight:700}
+.class-card-header .role-badge{font-size:11px;padding:2px 6px;border-radius:3px;font-weight:700;margin-left:auto}
+.class-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.class-tips{font-size:12px;background:#f5f5f0;border-radius:4px;padding:8px 10px;border-left:3px solid var(--accent)}
+
+/* RARITY TABLE */
+.rarity-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--border2);font-size:13px}
+.rarity-row:last-child{border-bottom:none}
+.rarity-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;min-width:72px;text-align:center}
+
+/* TIPS LIST */
+.tips-list{list-style:none}
+.tips-list li{padding:8px 0;border-bottom:1px solid var(--border2);font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.tips-list li:last-child{border-bottom:none}
+.tips-list li::before{content:'▶';color:var(--accent);font-size:10px;margin-top:3px;flex-shrink:0}
+.tips-list li strong{color:var(--accent2)}
+
+/* RUNE PRIORITY */
+.rune-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border2);font-size:13px}
+.rune-item:last-child{border-bottom:none}
+.rune-priority{font-size:11px;font-weight:700;padding:2px 7px;border-radius:3px;flex-shrink:0;margin-top:1px}
+.pri-1{background:#fee2e2;color:#991b1b}
+.pri-2{background:#ffedd5;color:#9a3412}
+.pri-3{background:#fef9c3;color:#713f12}
+.pri-4{background:#f0fdf4;color:#166534}
+
+/* TAG */
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-right:3px}
+.tag-blue{background:var(--tag-blue);color:var(--tag-blue-text)}
+.tag-green{background:var(--tag-green);color:var(--tag-green-text)}
+.tag-orange{background:var(--tag-orange);color:var(--tag-orange-text)}
+.tag-purple{background:var(--tag-purple);color:var(--tag-purple-text)}
+.tag-red{background:var(--tag-red);color:var(--tag-red-text)}
+
+/* COMMENT SECTION */
+.comment-item{padding:10px 0;border-bottom:1px solid var(--border2);font-size:13px}
+.comment-item:last-child{border-bottom:none}
+.comment-meta{font-size:11px;color:var(--muted2);margin-bottom:4px}
+.comment-body{line-height:1.6}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:12px}
+.sidebar-widget{background:var(--white);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.widget-header{background:#f0f0ea;border-bottom:1px solid var(--border);padding:8px 12px;font-size:12px;font-weight:700;color:#444;display:flex;align-items:center;gap:5px}
+.widget-body{padding:10px 12px}
+
+/* POPULAR LIST */
+.popular-list{list-style:none}
+.popular-list li{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-bottom:1px solid var(--border2);font-size:12px}
+.popular-list li:last-child{border-bottom:none}
+.rank-num{font-weight:900;font-size:11px;width:16px;text-align:center;flex-shrink:0;margin-top:2px}
+.rank-num.r1{color:#c0392b}
+.rank-num.r2{color:#e67e22}
+.rank-num.r3{color:#e67e22}
+
+/* INDEX LIST */
+.index-list{list-style:none}
+.index-list li a{display:block;padding:5px 0;font-size:12px;border-bottom:1px solid var(--border2);color:var(--link)}
+.index-list li:last-child a{border-bottom:none}
+.index-list li a:hover{text-decoration:underline}
+
+/* UPDATE LOG */
+.update-log{font-size:12px}
+.update-item{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border2)}
+.update-item:last-child{border-bottom:none}
+.update-date{color:var(--muted2);flex-shrink:0}
+
+/* AD */
+.ad-box{border:1px dashed var(--border);border-radius:4px;padding:14px;text-align:center;background:#fafaf7}
+.ad-label{font-size:10px;color:var(--muted2);margin-bottom:4px;letter-spacing:0.05em}
+.ad-slot{background:#f0f0ea;height:60px;display:flex;align-items:center;justify-content:center;border-radius:3px;font-size:11px;color:var(--muted2)}
+
+/* FOOTER */
+footer{background:var(--header-bg);color:rgba(255,255,255,0.6);padding:20px 16px;text-align:center;font-size:12px;margin-top:20px}
+footer a{color:rgba(255,255,255,0.7)}
+
+/* STAGE TABLE */
+.stage-section{margin-bottom:12px}
+.stage-section h4{font-size:13px;font-weight:700;padding:6px 10px;background:#f0f0ea;border:1px solid var(--border);border-bottom:none;border-radius:4px 4px 0 0}
+
+/* INFO BOXES */
+.info-box{border-radius:4px;padding:10px 14px;margin:10px 0;font-size:13px;border-left:4px solid}
+.info-box.tip{background:#f0fdf4;border-color:#22c55e}
+.info-box.warn{background:#fffbeb;border-color:#f59e0b}
+.info-box.danger{background:#fef2f2;border-color:#ef4444}
+
+@media(max-width:768px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .link-nav-grid{grid-template-columns:repeat(2,1fr)}
+  .class-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-top">
+    <div>
+      <a href="#" class="site-title">
+        <span class="site-title-icon">⚔️</span>
+        タスクバーヒーロー 攻略Wiki
+      </a>
+      <div class="site-meta">TBH: Task Bar Hero 非公式攻略情報サイト ／ 最終更新：2026-06-01</div>
+    </div>
+    <div class="header-search">
+      <input type="text" placeholder="記事・キャラ名で検索...">
+      <button>検索</button>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="#" class="active">トップ</a>
+      <a href="#beginners">初心者ガイド</a>
+      <a href="#class">職業一覧</a>
+      <a href="#rune">ルーン</a>
+      <a href="#cube">キューブ</a>
+      <a href="#stage">ステージ</a>
+      <a href="#rarity">レアリティ</a>
+      <a href="#market">マーケット</a>
+      <a href="#faq">よくある質問</a>
+    </div>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">トップ</a><span>›</span>タスクバーヒーロー攻略Wiki
+</div>
+
+<!-- MAIN -->
+<div class="layout">
+<main class="main-col">
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <strong>📢 最新情報</strong>　v2.3.1アップデートで新職業「スレイヤー」が追加。ルーンシステムの調整あり。随時更新中。
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>⚔️ タスクバーヒーロー 攻略Wiki</h1>
+    <p>
+      PCのタスクバーに常駐する放置ハクスラRPG「タスクバーヒーロー（TBH: Task Bar Hero）」の攻略情報をまとめています。<br>
+      職業・ルーン・キューブ・ステージ・Steamマーケット活用まで、初心者から上級者まで使える情報を掲載。
+    </p>
+    <div class="updated">最終更新：2026-06-01 ／ Steam版対応 ／ 基本無料</div>
+  </div>
+
+  <!-- LINK NAV: 職業 -->
+  <div class="link-nav-section">
+    <div class="link-nav-section-header"><span class="dot"></span>職業ページ</div>
+    <div class="link-nav-grid">
+      <a href="#" class="link-nav-item">🗡️ ナイト</a>
+      <a href="#" class="link-nav-item">🏹 レンジャー</a>
+      <a href="#" class="link-nav-item">🔮 ソーサラー</a>
+      <a href="#" class="link-nav-item upd">✨ プリースト（無料DLC）</a>
+      <a href="#" class="link-nav-item">🪃 ハンター（有料DLC）</a>
+      <a href="#" class="link-nav-item new">⚡ スレイヤー（有料DLC）</a>
+    </div>
+  </div>
+
+  <!-- LINK NAV: 総合攻略 -->
+  <div class="link-nav-section">
+    <div class="link-nav-section-header"><span class="dot"></span>総合攻略</div>
+    <div class="link-nav-grid">
+      <a href="#beginners" class="link-nav-item">🌱 初心者向けガイド</a>
+      <a href="#faq" class="link-nav-item upd">❓ よくある質問・疑問点</a>
+      <a href="#stage" class="link-nav-item">🗺️ 各ステージドロップまとめ</a>
+      <a href="#" class="link-nav-item">💪 おすすめ最強ヒーロー</a>
+      <a href="#" class="link-nav-item">💎 おすすめ装飾素材</a>
+      <a href="#" class="link-nav-item new">✏️ おすすめ彫刻素材</a>
+    </div>
+  </div>
+
+  <!-- LINK NAV: システム -->
+  <div class="link-nav-section">
+    <div class="link-nav-section-header"><span class="dot"></span>システム</div>
+    <div class="link-nav-grid">
+      <a href="#" class="link-nav-item">🐾 ペット</a>
+      <a href="#cube" class="link-nav-item upd">🧊 キューブ</a>
+      <a href="#" class="link-nav-item">✨ 装備強化（装飾・彫刻・碑文）</a>
+    </div>
+  </div>
+
+  <!-- LINK NAV: アイテム -->
+  <div class="link-nav-section">
+    <div class="link-nav-section-header"><span class="dot"></span>アイテム</div>
+    <div class="link-nav-grid">
+      <a href="#" class="link-nav-item">💎 装飾素材・宝石</a>
+      <a href="#" class="link-nav-item">🪨 彫刻素材</a>
+      <a href="#" class="link-nav-item">📜 刻印素材・碑文・巻物</a>
+    </div>
+  </div>
+
+  <!-- BEGINNERS -->
+  <div class="content-block" id="beginners">
+    <div class="content-block-header">
+      <span class="icon">🌱</span>
+      <h2>初心者向けガイド — まず最初にやること</h2>
+    </div>
+    <div class="content-block-body">
+      <div class="info-box tip">
+        <strong>ゲーム概要：</strong>タスクバーヒーローはPCのタスクバー上に常駐する極小ウィンドウで、ドット絵ヒーローが自動で冒険する放置ハクスラRPG。作業しながらでも遊べる「ながらゲー」の極み。基本無料でSteamマーケットを通じたアイテム売買も可能。
+      </div>
+      <ul class="tips-list">
+        <li><strong>①　プリーストDLCを真っ先に入手</strong>　無料DLCなのでSteamページから入手しよう。ヒール＋火力バフを持つ万能キャラで、いるといないとでは安定感が大きく変わる。</li>
+        <li><strong>②　ルーンを左下方向へ優先解放</strong>　「ヒーロー枠+1」「スキル枠 全ヒーロー+1」「オフライン報酬解放」を最優先。パーティ強化に直結する。</li>
+        <li><strong>③　1-7〜1-9を周回してペット「コウモリ」を解放</strong>　コウモリは同エリアの敵を5000体撃破で入手。強力なパッシブバフが常時適用される。</li>
+        <li><strong>④　装備はキューブの合成でレアリティを上げる</strong>　同じレアリティを9個集めてワンランクアップ。白→緑→青→橙→赤の順。</li>
+        <li><strong>⑤　序盤の白・緑装備は錬金術で売却</strong>　ゴールドを稼いでルーン解放の資金に。ソウルストーンも余裕があれば売却可（1個9720G）。</li>
+        <li><strong>⑥　宝箱は溜まりすぎる前に開封</strong>　ストック上限を超えると以降の入手分が消える。ルーンで自動開封・スペースキーで一括開封が可能。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CLASS -->
+  <div class="content-block" id="class">
+    <div class="content-block-header">
+      <span class="icon">⚔️</span>
+      <h2>職業一覧と特徴</h2>
+    </div>
+    <div class="content-block-body">
+      <div class="info-box tip">スキルの振り直しはいつでも無料で可能。その時の状況に合わせてビルドを組み替えよう。</div>
+      <div class="class-grid" style="margin-top:12px">
+
+        <div class="class-card">
+          <div class="class-card-header">
+            <div class="class-icon" style="background:#fee2e2">🗡️</div>
+            <div>
+              <h3>ナイト</h3>
+              <span style="font-size:11px;color:#888">初期職 ／ 前衛タンク</span>
+            </div>
+            <span class="tag tag-blue role-badge">タンク</span>
+          </div>
+          <div class="class-desc">高防御・高HPの前衛担当。アイコンが怖いという声もあるが性能は優秀。防御・HP特化で壁役に徹する。</div>
+          <div class="class-tips">Lv1〜20：防御・HP重視のビルドが基本。耐久力を最大化して後衛を守る役割。</div>
+        </div>
+
+        <div class="class-card">
+          <div class="class-card-header">
+            <div class="class-icon" style="background:#dcfce7">🏹</div>
+            <div>
+              <h3>レンジャー</h3>
+              <span style="font-size:11px;color:#888">初期職 ／ 後衛DPS</span>
+            </div>
+            <span class="tag tag-green role-badge">DPS</span>
+          </div>
+          <div class="class-desc">攻撃速度に比例してDPSが上がる単体アタッカー。スキル「連射」はCDが基本攻撃5回と短く使いやすい。かわいい。エルフ。</div>
+          <div class="class-tips">Lv1〜20：スキル「連射」＋攻撃速度特化ビルド。Lv21〜：「スウィフトサージ」取得で更に攻撃速度UP。</div>
+        </div>
+
+        <div class="class-card">
+          <div class="class-card-header">
+            <div class="class-icon" style="background:#ede9fe">🔮</div>
+            <div>
+              <h3>ソーサラー</h3>
+              <span style="font-size:11px;color:#888">初期職 ／ 範囲DPS</span>
+            </div>
+            <span class="tag tag-purple role-badge">範囲DPS</span>
+          </div>
+          <div class="class-desc">複数敵への範囲攻撃が得意。アイスオーブは直線貫通＋速度デバフで雑魚処理に優秀。火炎ダメージビルドも強力。</div>
+          <div class="class-tips">Lv1〜20：火力全振りビルド。スキル「アイスオーブ」で雑魚処理。Lv21〜：「フレイムヒュドラ」（タレット型）が強力。</div>
+        </div>
+
+        <div class="class-card" style="border-color:#2d6a4f">
+          <div class="class-card-header">
+            <div class="class-icon" style="background:#fef9c3">✨</div>
+            <div>
+              <h3>プリースト</h3>
+              <span style="font-size:11px;color:#2d6a4f;font-weight:700">★ 無料DLC ／ 最優先入手</span>
+            </div>
+            <span class="tag tag-orange role-badge">万能</span>
+          </div>
+          <div class="class-desc">現環境最強クラス。ヒール＋火力バフ（力の祝福：攻撃力+50〜90%）を持つ万能キャラ。タンク・アタッカーどちらにもなれる。可愛い。</div>
+          <div class="class-tips">Lv1〜20：HP・防御特化＋スキル「ヒール」＋サブ「力の祝福」で鉄板構成。Lv21〜：「サンクチュアリ」（範囲回復）取得で2-10突破が一気に楽になる。</div>
+        </div>
+
+        <div class="class-card">
+          <div class="class-card-header">
+            <div class="class-icon" style="background:#ffedd5">🪃</div>
+            <div>
+              <h3>ハンター</h3>
+              <span style="font-size:11px;color:#888">有料DLC ／ 高火力DPS</span>
+            </div>
+            <span class="tag tag-orange role-badge">DPS</span>
+          </div>
+          <div class="class-desc">レンジャーと同系統だが異なる強みを持つ。スキル「エクスプロージョンボルド」の倍率が最高688%と非常に高い。</div>
+          <div class="class-tips">Lv1〜20：「エクスプロージョンボルド」を中心に構成。クリ率25%＋360%↑クリットで50レベル時6万ダメージ超えも。</div>
+        </div>
+
+        <div class="class-card">
+          <div class="class-card-header">
+            <div class="class-icon" style="background:#fee2e2">⚡</div>
+            <div>
+              <h3>スレイヤー</h3>
+              <span style="font-size:11px;color:#888">有料DLC ／ 新職業</span>
+            </div>
+            <span class="tag tag-red role-badge">NEW</span>
+          </div>
+          <div class="class-desc">v2.3.1で追加された最新職業。近接高火力型。詳細スキル情報は調査・更新中。</div>
+          <div class="class-tips">情報収集中。コメント欄で情報提供をお待ちしています！</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:14px">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:8px">🐾 ペットについて</h3>
+        <ul class="tips-list">
+          <li>ペットの効果は<strong>装備していなくても常時適用</strong>される（1度アンロックすれば編成しなくてもOK）</li>
+          <li><strong>コウモリ</strong>：1-9周回で敵5000体撃破で解放。無課金で取れる最強ペットの一つ。</li>
+          <li><strong>巨大ハエ</strong>：2-4周回で敵5000体撃破で解放。</li>
+          <li><strong>ドラゴン（有料DLC）</strong>：約500円で3体セット。性能が破格で、本気でプレイするなら最も投資価値が高い。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUNE -->
+  <div class="content-block" id="rune">
+    <div class="content-block-header">
+      <span class="icon">🌿</span>
+      <h2>ルーン — 優先解放順</h2>
+    </div>
+    <div class="content-block-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">ルーンはSPを消費してアンロックするスキルツリー。SPはレベルアップ・クエストで入手。リセットも可能。</p>
+      <div class="rune-item">
+        <span class="rune-priority pri-1">最優先</span>
+        <div>
+          <strong>ヒーロー枠 +1</strong><br>
+          <span style="color:var(--muted)">パーティ人数が増えてDPS・耐久が一気に上がる。序盤で最も効果的なルーン。</span>
+        </div>
+      </div>
+      <div class="rune-item">
+        <span class="rune-priority pri-1">最優先</span>
+        <div>
+          <strong>スキル枠 全ヒーロー+1</strong><br>
+          <span style="color:var(--muted)">全キャラのスキルスロットが増え、ビルドの幅が一気に広がる。</span>
+        </div>
+      </div>
+      <div class="rune-item">
+        <span class="rune-priority pri-1">最優先</span>
+        <div>
+          <strong>オフライン報酬解放</strong><br>
+          <span style="color:var(--muted)">ゲームを起動していない最大8時間分の経験値・ゴールドを獲得可能。常時起動しない人は必須。</span>
+        </div>
+      </div>
+      <div class="rune-item">
+        <span class="rune-priority pri-2">高優先</span>
+        <div>
+          <strong>ドロップ率係数 UP</strong><br>
+          <span style="color:var(--muted)">レアアイテムが出やすくなる。合成・マーケット販売の効率が上がる。</span>
+        </div>
+      </div>
+      <div class="rune-item">
+        <span class="rune-priority pri-2">高優先</span>
+        <div>
+          <strong>インベントリ枠 +1</strong><br>
+          <span style="color:var(--muted)">所持できるアイテム数が増える。ドロップ率UPと組み合わせると効果的。</span>
+        </div>
+      </div>
+      <div class="rune-item">
+        <span class="rune-priority pri-3">中優先</span>
+        <div>
+          <strong>経験値 UP</strong><br>
+          <span style="color:var(--muted)">レベル上がりが遅いと感じたら取得。周回速度改善のほうが効果的な場面も多い。</span>
+        </div>
+      </div>
+      <div class="rune-item">
+        <span class="rune-priority pri-4">任意</span>
+        <div>
+          <strong>その他（宝箱自動開封・倉庫枠等）</strong><br>
+          <span style="color:var(--muted)">プレイスタイルに合わせて取得。宝箱自動開封はQOLが大幅に上がるのでオススメ。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUBE -->
+  <div class="content-block" id="cube">
+    <div class="content-block-header">
+      <span class="icon">🧊</span>
+      <h2>キューブシステム</h2>
+    </div>
+    <div class="content-block-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">キューブにはレベルがあり、使用するたびに経験値が溜まる。Lv25で全システムが解放される。</p>
+      <table class="wiki-table">
+        <tr><th>機能</th><th>説明</th><th>ポイント</th></tr>
+        <tr>
+          <td><strong>合成</strong></td>
+          <td>同じレアリティの装備を9個まとめてワンランク上に変換</td>
+          <td>極稀にツーランクアップ。コモン81個でレア確定も可能。武器種はランダム</td>
+        </tr>
+        <tr>
+          <td><strong>錬金術</strong></td>
+          <td>不要な装備・素材をゴールドに変換して売却</td>
+          <td>序盤の白・緑装備は売却推奨。ゴールドでルーンを解放していく</td>
+        </tr>
+        <tr>
+          <td><strong>クラフト</strong></td>
+          <td>宝箱で出にくいサブ武器・アクセサリを作成</td>
+          <td>メイン武器・防具は宝箱で入手しやすい。サブ枠はクラフトで補う</td>
+        </tr>
+        <tr>
+          <td><strong>装飾・彫刻・碑文</strong></td>
+          <td>レア以上の装備にエンチャントを付与してステータスを強化</td>
+          <td>Steamマーケットで販売予定の装備にはエンチャント不要（販売不可になる場合あり）</td>
+        </tr>
+        <tr>
+          <td><strong>除去</strong></td>
+          <td>付与したエンチャントをゴールドを消費して取り除く</td>
+          <td>マーケット出品前にエンチャントを除去したい場合に使用</td>
+        </tr>
+      </table>
+      <div class="info-box warn" style="margin-top:12px">
+        <strong>⚠️ 注意：</strong>サーバーが重い時にキューブを操作すると素材だけ消える場合がある。アイテムが消えたらメールボックスの「更新」ボタンを押してみよう。
+      </div>
+    </div>
+  </div>
+
+  <!-- RARITY -->
+  <div class="content-block" id="rarity">
+    <div class="content-block-header">
+      <span class="icon">💎</span>
+      <h2>装備レアリティ一覧</h2>
+    </div>
+    <div class="content-block-body">
+      <div class="rarity-row"><span class="rarity-badge" style="background:#e0e0e0;color:#333">コモン</span>白。合成素材として使う。序盤は錬金術で売ってもOK。</div>
+      <div class="rarity-row"><span class="rarity-badge" style="background:#b7f5b7;color:#155724">アンコモン</span>緑。白9個から合成可能。序盤は売却 or 合成素材。</div>
+      <div class="rarity-row"><span class="rarity-badge" style="background:#9ecdf7;color:#1a4a7a">レア</span>青。エンチャントスロット解放。この辺から育成素材として使い始める。</div>
+      <div class="rarity-row"><span class="rarity-badge" style="background:#ffd57e;color:#7a4a00">レジェンダリー</span>橙。Steamマーケットで10〜500円程度での取引実績あり。</div>
+      <div class="rarity-row"><span class="rarity-badge" style="background:#ffadad;color:#7a0000">イモータル</span>赤。マーケットで50〜5000円程度。高額になることも。</div>
+      <div class="rarity-row"><span class="rarity-badge" style="background:#e8d5ff;color:#4a0080">アルカナ〜</span>それ以上の等級も存在。詳細は調査中。</div>
+    </div>
+  </div>
+
+  <!-- STAGE -->
+  <div class="content-block" id="stage">
+    <div class="content-block-header">
+      <span class="icon">🗺️</span>
+      <h2>ステージ攻略メモ</h2>
+    </div>
+    <div class="content-block-body">
+      <div class="info-box tip">ステージをクリアすると次のステージへ自動進行。失敗すると1つ前に戻って周回モードになる。周回を抜けるには戦闘画面左の「ポータル」を選択。</div>
+      <table class="wiki-table" style="margin-top:12px">
+        <tr><th>ステージ</th><th>攻略メモ</th><th>詰まったら</th></tr>
+        <tr><td><strong>1-7〜1-9</strong></td><td>コウモリのペット解放周回地点。経験値も稼ぎやすい。</td><td>ルーン「ヒーロー枠+1」を先に取る</td></tr>
+        <tr><td><strong>2-6</strong></td><td>炎属性の敵が多く辛い。</td><td>前衛の防御UP or 炎耐性ガン積み。ルビーを防具に装飾すると耐性5〜10%UP</td></tr>
+        <tr><td><strong>2-10</strong></td><td>後衛が死にやすいボス戦。</td><td>Lv21プリーストで「サンクチュアリ（範囲回復）」取得。後衛の防御も上げる</td></tr>
+        <tr><td><strong>3-6以降</strong></td><td>敵の攻撃が一気に強くなる。</td><td>プリースト「サンクチュアリ」が激アツ。防御・耐性をしっかり積む</td></tr>
+      </table>
+      <div class="info-box tip" style="margin-top:10px">
+        <strong>1-10などのボスステージ</strong>にはソウルストーンが必要。ソウルストーンは錬金術で売れるが（9720G）、数個は残しておこう。マーケットでも購入可能。
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKET -->
+  <div class="content-block" id="market">
+    <div class="content-block-header">
+      <span class="icon">💰</span>
+      <h2>Steamマーケット — アイテム販売方法</h2>
+    </div>
+    <div class="content-block-body">
+      <div class="info-box warn">お金が絡む操作のため、自己責任で慎重に行ってください。</div>
+      <table class="wiki-table" style="margin-top:12px">
+        <tr><th>手順</th><th>操作</th></tr>
+        <tr><td>①</td><td>メニュー画面左上の<strong>船アイコン（Steam交易船）</strong>をクリック</td></tr>
+        <tr><td>②</td><td>出品したいアイテムをインベントリ or 倉庫から赤枠にドラッグ＆ドロップ →「Steamマーケット」ボタンをクリック</td></tr>
+        <tr><td>③</td><td>Steamが開いたら<strong>インベントリ</strong>をクリック</td></tr>
+        <tr><td>④</td><td>出品枠に入れたアイテムを選んで「<strong>売却する</strong>」をクリック</td></tr>
+        <tr><td>⑤</td><td>受取額 or 購入者支払額を入力 → 利用規約にチェック →「アイテムを販売対象として選択します」をクリック</td></tr>
+        <tr><td>⑥</td><td>「OK」で出品完了。相場より1円安くすると早く売れる傾向あり</td></tr>
+      </table>
+      <div style="margin-top:10px;font-size:13px">
+        <strong>相場の目安</strong>（参考）：レジェンダリー10〜500円 ／ イモータル50〜5000円（武器種によって大きく異なる）。エンチャントを付けた装備は出品できない場合があるので、販売用装備にはエンチャント不要。
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="content-block" id="faq">
+    <div class="content-block-header">
+      <span class="icon">❓</span>
+      <h2>よくある質問・疑問点</h2>
+    </div>
+    <div class="content-block-body">
+      <ul class="tips-list">
+        <li><strong>すぐにキャラが死ぬ</strong>　→ とにかく前衛の防御を上げる。装備・パッシブスキル・エンチャント・ルーンを総動員。</li>
+        <li><strong>クリアできないステージがある</strong>　→ スキル構成を見直すだけで改善することがある。特にプリーストの構成が重要。</li>
+        <li><strong>レベルが上がらない</strong>　→ ルーンで経験値UPを積む。周回速度が早いステージを選ぶ。オフライン報酬を活用。</li>
+        <li><strong>ペットの条件がわからない</strong>　→ 特定のステージに出てくるモンスターを5000体撃破で解放。コウモリ：1-9周回、巨大ハエ：2-4周回。</li>
+        <li><strong>ゲームが重くてキューブが動かない</strong>　→ Steamサーバーの問題。重い時にキューブ操作すると素材が消える場合あり。アイテムが消えたらメールボックスの更新ボタンを試す。</li>
+        <li><strong>スキルのリセットはできる？</strong>　→ いつでも自由にリセット可能（無料）。その時その時でビルドを組み替えよう。</li>
+        <li><strong>倉庫ページを増やすには？</strong>　→ ルーンの進行 or 有料DLCで増加可能。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COMMENT -->
+  <div class="content-block">
+    <div class="content-block-header">
+      <span class="icon">💬</span>
+      <h2>コメント・情報提供</h2>
+    </div>
+    <div class="content-block-body">
+      <div class="info-box tip">各ステージのドロップ情報・新しい攻略情報をぜひコメントで教えてください！</div>
+      <div class="comment-item">
+        <div class="comment-meta">2026-06-01 09:14 / 名無し</div>
+        <div class="comment-body">3-6から詰まってるんだけど、ソーサラーのスキルってアイスオーブ確定として、もう1枠は何がいいですかね？</div>
+      </div>
+      <div class="comment-item">
+        <div class="comment-meta">2026-06-01 09:42 / 攻略者A</div>
+        <div class="comment-body">↑ プリーストのサンクチュアリ（Lv21解放）があるなら安定感が大幅に上がりますよ。ソーサラーは火炎ダメージビルドでフレイムヒュドラが結構強かったです。</div>
+      </div>
+      <div class="comment-item">
+        <div class="comment-meta">2026-05-31 22:11 / 情報提供</div>
+        <div class="comment-body">1-9のコウモリ、4時間ほど放置したら5000体いきました。2-4の巨大ハエは少し時間かかった印象。</div>
+      </div>
+      <div style="margin-top:12px;border:1px solid var(--border);border-radius:4px;padding:10px">
+        <textarea style="width:100%;border:none;resize:vertical;font-family:inherit;font-size:13px;background:transparent;outline:none;min-height:60px" placeholder="コメント・情報提供はこちらへ（実際のWikiにはコメント機能が必要です）"></textarea>
+        <div style="text-align:right;margin-top:6px">
+          <button style="background:var(--accent);color:#fff;border:none;padding:6px 16px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:13px">送信</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="sidebar-widget">
+    <div class="widget-header">📌 ページ内目次</div>
+    <div class="widget-body" style="padding:4px 12px">
+      <ul class="index-list">
+        <li><a href="#beginners">🌱 初心者向けガイド</a></li>
+        <li><a href="#class">⚔️ 職業一覧と特徴</a></li>
+        <li><a href="#rune">🌿 ルーン優先解放順</a></li>
+        <li><a href="#cube">🧊 キューブシステム</a></li>
+        <li><a href="#rarity">💎 装備レアリティ一覧</a></li>
+        <li><a href="#stage">🗺️ ステージ攻略メモ</a></li>
+        <li><a href="#market">💰 Steamマーケット販売方法</a></li>
+        <li><a href="#faq">❓ よくある質問</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">🔥 人気記事</div>
+    <div class="widget-body" style="padding:4px 12px">
+      <ul class="popular-list">
+        <li><span class="rank-num r1">1</span><a href="#">プリーストの最強ビルド解説</a></li>
+        <li><span class="rank-num r2">2</span><a href="#">序盤のルーン解放優先順位</a></li>
+        <li><span class="rank-num r3">3</span><a href="#">Steamマーケット相場まとめ</a></li>
+        <li><span class="rank-num">4</span><a href="#">キューブLv25までの効率的な上げ方</a></li>
+        <li><span class="rank-num">5</span><a href="#">ペット5000体撃破の効率周回ステージ</a></li>
+        <li><span class="rank-num">6</span><a href="#">レジェンダリー〜イモータル装備の相場</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">📋 おすすめ編成</div>
+    <div class="widget-body">
+      <div style="font-size:12px;margin-bottom:8px;font-weight:700">▶ 鉄板編成（序盤〜中盤）</div>
+      <div style="font-size:12px;background:#f0fdf4;border:1px solid #86efac;border-radius:4px;padding:8px;line-height:1.8">
+        <span class="tag tag-orange">プリースト</span> タンク運用<br>
+        <span class="tag tag-green">レンジャー</span> 攻撃速度特化<br>
+        <span class="tag tag-purple">ソーサラー</span> 火炎ビルド
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">プリーストの「力の祝福」で全体攻撃力+50〜90%。安定感◎</div>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">📡 更新履歴</div>
+    <div class="widget-body" style="padding:6px 12px">
+      <div class="update-log">
+        <div class="update-item"><span class="update-date">06/01</span>スレイヤー追加・FAQ更新</div>
+        <div class="update-item"><span class="update-date">05/31</span>キューブ・ルーン詳細追加</div>
+        <div class="update-item"><span class="update-date">05/30</span>職業ページ更新（ハンター詳細）</div>
+        <div class="update-item"><span class="update-date">05/29</span>ステージ攻略メモ追加</div>
+        <div class="update-item"><span class="update-date">05/27</span>Wiki開設・初稿公開</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+    <div class="widget-header">🎮 ゲーム基本情報</div>
+    <div class="widget-body">
+      <table style="font-size:12px;width:100%;border-collapse:collapse">
+        <tr><td style="padding:4px 0;color:var(--muted);border-bottom:1px solid var(--border2)">タイトル</td><td style="padding:4px 0;border-bottom:1px solid var(--border2)">TBH: Task Bar Hero</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);border-bottom:1px solid var(--border2)">開発</td><td style="padding:4px 0;border-bottom:1px solid var(--border2)">Nugem Studio & Tesseract</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);border-bottom:1px solid var(--border2)">価格</td><td style="padding:4px 0;border-bottom:1px solid var(--border2)">基本無料（DLCあり）</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);border-bottom:1px solid var(--border2)">プラットフォーム</td><td style="padding:4px 0;border-bottom:1px solid var(--border2)">Steam (PC)</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted)">リリース</td><td style="padding:4px 0">2026年5月27日</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- AD SLOT -->
+  <div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <div class="ad-slot">Google AdSense（300×250）</div>
+  </div>
+
+</aside>
+</div>
+
+<footer>
+  <p>タスクバーヒーロー攻略Wiki ／ 非公式ファンサイトです。ゲームの著作権はNugem Studio / Tesseract Studioに帰属します。</p>
+  <p style="margin-top:6px"><a href="#">プライバシーポリシー</a> ・ <a href="#">お問い合わせ</a> ・ <a href="#">情報提供</a></p>
+</footer>
+
+<script>
+document.querySelectorAll('.nav-inner a').forEach(a=>{
+  a.addEventListener('click',function(e){
+    document.querySelectorAll('.nav-inner a').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
